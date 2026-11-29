@@ -6,6 +6,7 @@
 
 # KiCad auto-archive
 backups/
+.history/
 
 # Locally-regenerated footprint cache
 fp-info-cache
