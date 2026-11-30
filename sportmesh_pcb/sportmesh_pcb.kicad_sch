@@ -2970,12 +2970,16 @@
 		(uuid "0d03ecc6-fc4a-4aa1-ba1d-9a5ef3b50cc0")
 	)
 	(no_connect
-		(at 54.61 63.5)
-		(uuid "70415c4c-98e4-4bc0-813e-f1e004383f7a")
+		(at 88.9 66.04)
+		(uuid "6ea7304a-7158-4c99-ba21-16bdf876cde1")
 	)
 	(no_connect
 		(at 54.61 99.06)
 		(uuid "83453367-adbd-4188-8f1a-e0a7969432a5")
+	)
+	(no_connect
+		(at 88.9 60.96)
+		(uuid "879a82b2-48e6-46ad-9e2b-9fdb3c98782d")
 	)
 	(no_connect
 		(at 54.61 91.44)
@@ -2998,6 +3002,10 @@
 		(uuid "b16e0916-1852-4d28-afc5-52cd6851c805")
 	)
 	(no_connect
+		(at 54.61 63.5)
+		(uuid "b173a703-c104-4fb8-8c8f-fa4ba949e5d6")
+	)
+	(no_connect
 		(at 227.33 62.23)
 		(uuid "dc42526d-555a-4811-ba0f-47d5d8efb068")
 	)
@@ -3008,10 +3016,6 @@
 	(no_connect
 		(at 54.61 88.9)
 		(uuid "e62461b3-78b7-4844-b5b9-e5bf63b7cba1")
-	)
-	(no_connect
-		(at 54.61 60.96)
-		(uuid "e88e0e18-bfb7-4b5c-86dc-5582fcd19b1f")
 	)
 	(no_connect
 		(at 54.61 93.98)
@@ -4007,6 +4011,30 @@
 			)
 		)
 	)
+	(global_label "IO_36"
+		(shape input)
+		(at 54.61 60.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "35af5740-f224-4072-943a-bf6456980aaf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 46.3029 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "IO_32"
 		(shape input)
 		(at 88.9 106.68 0)
@@ -4044,30 +4072,6 @@
 		(uuid "3bf40eda-564a-413a-bfab-de8e86f54cea")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 97.2071 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "IO_2"
-		(shape input)
-		(at 88.9 60.96 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "49a361e2-3178-4349-91ea-29318310fb7a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.9976 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4140,30 +4144,6 @@
 		(uuid "57943329-6ee4-4e75-9181-3069f9bb05cc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 97.2071 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "IO_4"
-		(shape input)
-		(at 88.9 66.04 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5d9633f2-51b3-4a5b-8ff8-43c7fffb8918")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 95.9976 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

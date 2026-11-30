@@ -767,7 +767,7 @@
         "uuid": "235553f7-a348-4525-976d-ca8a3fc649f4"
       }
     ],
-    "used_designators": "#PWR1-36,BT1,C1-14,CN_BAT1,CN_BOOTLOADER1,CN_CHRG1,CN_LED_CHRG1,CN_LED_STDBY1,CN_READER1,J1-6,L1,LED1,R1,R4-12,Rprog1-3,SW1-2,SW_PWR1,U1-5,X1",
+    "used_designators": "#PWR1-36,BT1,BZ1,C1-14,CN_BAT1,CN_BOOTLOADER1,CN_CHRG1,CN_LED_CHRG1,CN_LED_STDBY1,CN_READER1,J1-6,L1,LED1,R1,R4-12,Rprog1-3,SW1-2,SW_PWR1,U1-5,X1",
     "variants": []
   },
   "sheets": [

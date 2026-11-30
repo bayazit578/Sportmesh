@@ -2033,7 +2033,7 @@
 		)
 		(uuid "2ef3ffac-d747-4f21-a6e3-73f193eaf649")
 	)
-	(global_label "IO_35"
+	(global_label "IO_36"
 		(shape input)
 		(at 161.29 104.14 180)
 		(fields_autoplaced yes)

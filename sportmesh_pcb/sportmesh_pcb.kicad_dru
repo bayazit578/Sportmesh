@@ -15,5 +15,5 @@
 	(constraint edge_clearance (min 0.25mm))
 )
 (rule "Courtyard clearance [ALL]"
-	(constraint courtyard_clearance (min 0.25mm))
+	(constraint courtyard_clearance (min 0.2mm))
 )
