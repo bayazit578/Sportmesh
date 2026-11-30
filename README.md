@@ -46,3 +46,24 @@ pio run -e release
 doxygen Doxyfile
 xdg-open docs/html/index.html
 ```
+
+## Печатная плата
+
+Проект KiCAD находится в `./sportmesh_pcb/`. В `./sportmesh_pcb/libs/` находится локальная библиотека
+компонентов `easyeda2kicad`, созданная с помощью [easyeda2kicad.py](https://github.com/uPesy/easyeda2kicad.py).
+
+В силу особенностей производства плата практически полностью разведена на одной стороне.
+Вторая сторона используется в качестве земляного полигона.
+
+### Эспорт для производства
+
+Контуры платы вырезались на лазерном ЧПУ станке MiniMaker 2.
+
+Для экспорта в векторный формат отверстий вместе с via можно использовать 
+[gerbv](https://github.com/gerbv/gerbv), т.к. KiCAD не умеет экспортировать via
+вместе с отверстиями в PDF.
+Для этого экспортируйте NPTH+PTH+via в `drill` формат, а границу (`edge.cuts`) в `gerber`, а затем
+откройте из в `gerbv` и сохраните в `.pdf/.svg`:
+```shell
+gerbv -x pdf -o holes.pdf board-cuts.gbr board.drl
+

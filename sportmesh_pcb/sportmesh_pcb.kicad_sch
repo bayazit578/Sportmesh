@@ -2877,6 +2877,16 @@
 		)
 		(uuid "9cbc2529-89cb-44ee-9d52-9271855d845b")
 	)
+	(text "I2C is already pulled-up near TM1650"
+		(exclude_from_sim no)
+		(at 200.66 121.666 0)
+		(effects
+			(font
+				(size 0.762 0.762)
+			)
+		)
+		(uuid "aa55ba01-6100-47de-9b70-7b73f57dcc11")
+	)
 	(text "RTC\n"
 		(exclude_from_sim no)
 		(at 183.388 91.694 0)
@@ -2886,18 +2896,6 @@
 			)
 		)
 		(uuid "c33e1ece-c0af-4322-ac2b-6651466cf937")
-	)
-	(junction
-		(at 194.31 127)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "25b9584f-9c4d-4118-a0cf-6bcd1be589c1")
-	)
-	(junction
-		(at 204.47 124.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2955c372-4ba5-4e7a-9b54-285675ac0a32")
 	)
 	(junction
 		(at 195.58 57.15)
@@ -2922,12 +2920,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "64d6792c-6d91-4b7a-9215-97e554b02784")
-	)
-	(junction
-		(at 199.39 107.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "821d72ff-f10b-4664-b32b-cef7c76764a9")
 	)
 	(junction
 		(at 195.58 64.77)
@@ -3097,16 +3089,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 127) (xy 219.71 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14a7b6a0-99af-4f62-81ca-327eabfd054a")
-	)
-	(wire
-		(pts
 			(xy 220.98 54.61) (xy 220.98 31.75)
 		)
 		(stroke
@@ -3247,7 +3229,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 127) (xy 194.31 127)
+			(xy 189.23 127) (xy 219.71 127)
 		)
 		(stroke
 			(width 0)
@@ -3337,26 +3319,6 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 107.95) (xy 199.39 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64ba8622-b977-45ff-848f-65d3984f6f19")
-	)
-	(wire
-		(pts
-			(xy 199.39 107.95) (xy 204.47 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "684b2c22-4d49-434c-8076-3fe5e63f5c38")
-	)
-	(wire
-		(pts
 			(xy 224.79 59.69) (xy 227.33 59.69)
 		)
 		(stroke
@@ -3384,16 +3346,6 @@
 			(type default)
 		)
 		(uuid "6f4fd7e8-7a0b-444c-b312-e896ab0a7266")
-	)
-	(wire
-		(pts
-			(xy 204.47 107.95) (xy 204.47 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74f661c0-0698-4d78-987a-21fdaab7c950")
 	)
 	(wire
 		(pts
@@ -3517,26 +3469,6 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 116.84) (xy 204.47 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9454c4f6-9f75-4535-8c7d-72c99916742b")
-	)
-	(wire
-		(pts
-			(xy 204.47 124.46) (xy 219.71 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a91bc459-244c-4211-8544-7f721780809f")
-	)
-	(wire
-		(pts
 			(xy 250.19 52.07) (xy 259.08 52.07)
 		)
 		(stroke
@@ -3567,7 +3499,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 124.46) (xy 204.47 124.46)
+			(xy 189.23 124.46) (xy 219.71 124.46)
 		)
 		(stroke
 			(width 0)
@@ -3624,16 +3556,6 @@
 			(type default)
 		)
 		(uuid "cd200a16-bf2d-421c-9b44-71a6092838ce")
-	)
-	(wire
-		(pts
-			(xy 194.31 116.84) (xy 194.31 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d115e6a0-a80e-4046-a7e4-9c6c4b47cb29")
 	)
 	(wire
 		(pts
@@ -3704,16 +3626,6 @@
 			(type default)
 		)
 		(uuid "effc4cad-fe60-4a60-8497-fc6290604a25")
-	)
-	(wire
-		(pts
-			(xy 194.31 107.95) (xy 194.31 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f122d679-452e-4589-a34d-2a681834f7bc")
 	)
 	(wire
 		(pts
@@ -5264,84 +5176,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 199.39 107.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2eed090f-bc63-440e-be07-c3938aac6b38")
-		(property "Reference" "#PWR032"
-			(at 199.39 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 199.39 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 199.39 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dd86a0af-65d0-4094-b824-d5ef2ad0d238")
-		)
-		(instances
-			(project "sportmesh_pcb"
-				(path "/124cf6de-3e23-45d9-84f3-24330a4fe7e8"
-					(reference "#PWR032")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 256.54 114.3 0)
 		(unit 1)
@@ -6572,88 +6406,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 194.31 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a162fe62-48e7-4556-8044-ec5f191a94ac")
-		(property "Reference" "R9"
-			(at 196.85 111.7599 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10K"
-			(at 196.85 114.2999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 192.532 113.03 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 194.31 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 194.31 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "4dd08f5e-eb74-4c16-8c7d-c7f2b54b2702")
-		)
-		(pin "1"
-			(uuid "c6acf4fc-5557-4e83-a1a2-8bdb6b6df973")
-		)
-		(instances
-			(project "sportmesh_pcb"
-				(path "/124cf6de-3e23-45d9-84f3-24330a4fe7e8"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 46.99 44.45 0)
 		(unit 1)
@@ -7136,88 +6888,6 @@
 			(project "sportmesh_pcb"
 				(path "/124cf6de-3e23-45d9-84f3-24330a4fe7e8"
 					(reference "#PWR036")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 204.47 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e81aff59-a9f0-44fc-a3e5-c51c45e91dcf")
-		(property "Reference" "R10"
-			(at 207.01 111.7599 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10K"
-			(at 207.01 114.2999 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 202.692 113.03 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 204.47 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 204.47 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "942722df-7027-4a41-8f2f-e37b2602d6cb")
-		)
-		(pin "1"
-			(uuid "911df5da-5093-47eb-865c-a27bf5a60c05")
-		)
-		(instances
-			(project "sportmesh_pcb"
-				(path "/124cf6de-3e23-45d9-84f3-24330a4fe7e8"
-					(reference "R10")
 					(unit 1)
 				)
 			)
