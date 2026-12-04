@@ -12,7 +12,7 @@
 	(condition "A.hasNetclass('Power') && B.hasNetclass('Power')")
 )
 (rule "Copper to edge clearance [ALL]"
-	(constraint edge_clearance (min 0.25mm))
+	(constraint edge_clearance (min 1mm))
 )
 (rule "Courtyard clearance [ALL]"
 	(constraint courtyard_clearance (min 0.2mm))

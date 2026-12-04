@@ -546,8 +546,8 @@
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.0,
         "tuning_profile": "",
-        "via_diameter": 1.5,
-        "via_drill": 0.8
+        "via_diameter": 1.7,
+        "via_drill": 0.95
       }
     ],
     "meta": {
@@ -590,7 +590,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "/home/n1njaeng1neer/source/Sportmesh/board_fabrication/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""

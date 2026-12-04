@@ -3468,7 +3468,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.3K"
+		(property "Value" "100K"
 			(at 168.91 100.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4106,7 +4106,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3.3K"
+		(property "Value" "100K"
 			(at 168.91 110.4899 0)
 			(show_name no)
 			(do_not_autoplace no)

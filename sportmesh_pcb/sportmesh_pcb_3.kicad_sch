@@ -3855,7 +3855,7 @@
 		)
 		(uuid "2f119c7d-968a-41f8-ab92-60991075770e")
 	)
-	(label "LED_BUS10"
+	(label "LED_BUS9"
 		(at 119.38 118.11 0)
 		(effects
 			(font
@@ -3925,7 +3925,7 @@
 		)
 		(uuid "90901dc1-a456-4785-bc54-eea53d3adeea")
 	)
-	(label "LED_BUS9"
+	(label "LED_BUS10"
 		(at 119.38 120.65 0)
 		(effects
 			(font
