@@ -63,7 +63,7 @@
           "min_clearance": 0.5,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -146,7 +146,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.0,
+        "min_clearance": 0.2,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
@@ -523,7 +523,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.25,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -531,7 +531,7 @@
       },
       {
         "name": "IO",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgb(0, 255, 255)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.25,
@@ -541,13 +541,13 @@
       },
       {
         "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "pcb_color": "rgb(255, 0, 255)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.0,
         "tuning_profile": "",
-        "via_diameter": 1.2,
-        "via_drill": 0.6
+        "via_diameter": 1.7,
+        "via_drill": 0.95
       }
     ],
     "meta": {
@@ -566,7 +566,7 @@
       },
       {
         "netclass": "IO",
-        "pattern": "/sheet_1/IO_(0|2|4|5|12|13|14|15|16|17|18|19|21|22|23|25|26|27|32|33|34|35|RX0|TX0|EN)"
+        "pattern": "IO_(0|2|4|5|12|13|14|15|16|17|18|19|21|22|23|25|26|27|32|33|34|35|RX0|TX0|EN)"
       },
       {
         "netclass": "IO",
@@ -575,6 +575,14 @@
       {
         "netclass": "Power",
         "pattern": "/sheet_2/PWR_(BAT|BAT_IN|CHRG)"
+      },
+      {
+        "netclass": "IO",
+        "pattern": "/sheet_1/RTC_(CLKOUT|OSCI|OSCO)"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/sheet_1/RTC_VBAT"
       }
     ]
   },
@@ -582,7 +590,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "/home/n1njaeng1neer/source/Sportmesh/board_fabrication/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
@@ -759,7 +767,7 @@
         "uuid": "235553f7-a348-4525-976d-ca8a3fc649f4"
       }
     ],
-    "used_designators": "#PWR1-36,BT1,C1-14,CN_BAT1,CN_BOOTLOADER1,CN_CHRG1,CN_LED_CHRG1,CN_LED_STDBY1,CN_READER1,J1-6,L1,LED1,R1,R4-12,Rprog1-3,SW1-2,SW_PWR1,U1-5,X1",
+    "used_designators": "#PWR1-36,BT1,BZ1,C1-14,CN_BAT1,CN_BOOTLOADER1,CN_CHRG1,CN_LED_CHRG1,CN_LED_STDBY1,CN_READER1,J1-6,L1,LED1,R1,R4-12,Rprog1-3,SW1-2,SW_PWR1,U1-5,X1",
     "variants": []
   },
   "sheets": [
