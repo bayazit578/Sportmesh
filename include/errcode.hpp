@@ -15,7 +15,19 @@ enum class ErrCode : std::uint32_t
   kRouteTableEmpty,
   kStationTypeMismatch,
   kLoraMesher,
-  kRTOS
+  kRTOS,
+  kPacketInvalid,
+  kNetworkNotStarted,
+  kWifiMode,
+  kWifiAccessPoint,
+  kWifiStop,
+  kUdpBind,
+  kUdpReceive,
+  kUdpBeginPacket,
+  kUdpWrite,
+  kUdpSend,
+  kClientNotRegistered,
+  kLoraNotReady
 };
 
 __attribute__((always_inline)) 

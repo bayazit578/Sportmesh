@@ -2,6 +2,8 @@
 
 #include <Arduino.h>
 #include <memory>
+#include <atomic>
+#include "freertos/semphr.h"
 
 #include "loramesher.hpp"
 
@@ -37,8 +39,7 @@ public:
 
   /**
   * @brief changes station type
-  *         invalidates read_handler and read_queue
-  *         code that uses it must update them!
+  *         reader handles and queues remain valid for the firmware lifetime
   * @param new_type new station type;
   *        if equals current, nothing happens
   */
@@ -47,7 +48,10 @@ public:
   TaskHandle_t getReadHandler() const { return m_register_task_handle; }
   QueueHandle_t getReadQueue() const  { return m_read_queue; }
 
-  StationType getType() const { return m_type; }
+  StationType getType() const { return m_type.load(); }
+
+  // Set once, before Start(); the controller owns the queue.
+  void SetForwardQueue(QueueHandle_t queue) { m_forward_queue = queue; }
 
 private:
 
@@ -60,20 +64,22 @@ private:
 
   std::unique_ptr<lm::LoraMesher> m_mesher;
 
-  lm::AddressType m_base_station_addr;
+  std::atomic<lm::AddressType> m_base_station_addr;
 
   TaskHandle_t  m_register_task_handle;
   QueueHandle_t m_read_queue;
 
-  StationType m_type;
+  std::atomic<StationType> m_type;
+  QueueHandle_t m_forward_queue = nullptr;
+  TaskHandle_t m_discover_task_handle = nullptr;
+  SemaphoreHandle_t m_state_mutex = nullptr;
 
   bool m_is_lora_running;
 
-  /* @brief \ref taskDiscoverBaseStation deletes itself */
+  // Worker tasks and queues live for the firmware lifetime.
   ErrCode CreateBaseStationDiscoverTask();
 
   ErrCode CreateRegisterPunchTask();
-  ErrCode DeleteRegisterPunchTask();
 
   friend void taskDiscoverBaseStation(void* param);
   friend void taskRegisterPunch(void* param);

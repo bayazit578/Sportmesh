@@ -6,6 +6,7 @@
 
 #include "errcode.hpp"
 #include "freertos/idf_additions.h"
+#include "freertos/semphr.h"
 #include "sm_namespace.hpp"
 
 BEGIN_SPORTMESH_NAMESPACE
@@ -28,11 +29,13 @@ public:
   Reader(const ReaderConfig& cfg);
 
   /** 
-  * @param read_register_task task that will be notified when read appears 
+  * @param read_register_task station worker handle (kept valid while reader runs)
   * @param read_queue queue where PunchEvent will be put
   */
   ErrCode Start(TaskHandle_t read_register_task,
                 QueueHandle_t read_queue);
+
+  void Stop();
 
   Reader(Reader&) = delete;
   Reader& operator=(const Reader&) = delete;
@@ -47,6 +50,10 @@ private:
 
   TaskHandle_t  m_read_register_task;
   QueueHandle_t m_read_queue;
+  SemaphoreHandle_t m_mutex = nullptr;
+  TaskHandle_t m_trigger_task = nullptr;
+  TaskHandle_t m_interrupt_task = nullptr;
+  bool m_active = false;
 
   friend void taskOnReadInterrupt(void *param);
   friend void taskTriggerReader(void* param);

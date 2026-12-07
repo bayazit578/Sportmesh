@@ -52,6 +52,19 @@ constexpr uint16_t kPreambleLength  = 8U;       // Preamble length in symbols
 
 constexpr const std::size_t kUidSize_byte = 10;
 
+// WiFi
+constexpr std::size_t   kPacketSize_byte = kUidSize_byte + 2;
+constexpr char          kAPSsid[]        = "davalka228";
+constexpr char          kAPPassword[]    = "14881488";
+constexpr std::uint16_t kUDPAPPort       = 1488;
+constexpr std::uint16_t kUDPClientPort   = 6767;
+constexpr std::int16_t  kRegistMsg       = 1;
+
+// Temporary receiver check: synthetic 12-byte events, one per second.
+constexpr bool          kUdpTestEnabled    = true;
+constexpr std::uint32_t  kUdpTestIntervalMs = 1000;
+
+
 } // namespace config
 
 END_SPORTMESH_NAMESPACE

@@ -56,7 +56,7 @@ void setup() {
     SM::config::kBtn2Pin
   };
 
-  SM::StationController controller {
+  static SM::StationController controller {
     pin_config,
     radio_config,
     reader_config,
@@ -67,7 +67,7 @@ void setup() {
 
   if (SM::ErrCode code = controller.Start(); 
       code != SM::ErrCode::kOk) {
-    ESP_LOGE(kTag, "Failed to start controller");
+    ESP_LOGE(kTag, "Failed to start controller: %u", static_cast<unsigned>(code));
     return;
   }
 

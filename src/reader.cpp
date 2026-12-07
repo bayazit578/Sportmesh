@@ -37,57 +37,68 @@ Reader::Reader(const ReaderConfig& cfg)
 ErrCode Reader::Start(TaskHandle_t read_register_task,
                       QueueHandle_t read_queue)
 {
-  configASSERT(read_register_task);
-  configASSERT(read_queue);
+  if (!read_register_task || !read_queue) return ErrCode::kRTOS;
+  if (!m_mutex) m_mutex = xSemaphoreCreateMutex();
+  if (!m_mutex) return ErrCode::kRTOS;
+  xSemaphoreTake(m_mutex, portMAX_DELAY);
+  if (m_active) {
+    const bool same_queue = m_read_queue == read_queue;
+    xSemaphoreGive(m_mutex);
+    return same_queue ? ErrCode::kOk : ErrCode::kFail;
+  }
 
   m_read_register_task = read_register_task;
   m_read_queue = read_queue;
-
   SPI.begin(m_pin_cfg.pin_sck, m_pin_cfg.pin_miso,
             m_pin_cfg.pin_mosi, m_pin_cfg.pin_cs);
-
   m_mfrc522.PCD_Init();
-
   const byte version = m_mfrc522.PCD_ReadRegister(MFRC522::VersionReg);
   if (version != 0x91 && version != 0x92) {
+    xSemaphoreGive(m_mutex);
     ESP_LOGE(kTag, "RC522 not detected (version 0x%02X)", version);
     return ErrCode::kPeripheralNotDetected;
   }
-
-  ESP_LOGI(kTag, "RC522 version 0x%02X", version);
-
-  // Allow interrupt to be propagated on IRQ pin
-  m_mfrc522.PCD_WriteRegister(m_mfrc522.ComIEnReg, 0xA0);
-
-  BaseType_t res = pdFAIL;
-
-  // Trigger reader periodically
-  res = xTaskCreate(taskTriggerReader, "trigger reader",
-                    4096, this,
-                    1, nullptr);
-
-  if (res != pdPASS) {
-    ESP_LOGE(kTag, "Failed to create reader trigger task");
+  if (!m_trigger_task &&
+      xTaskCreate(taskTriggerReader, "trigger reader", 4096, this,
+                  1, &m_trigger_task) != pdPASS) {
+    xSemaphoreGive(m_mutex);
     return ErrCode::kRTOS;
   }
-  
-  xTaskHandle on_read_int_task_handle = nullptr;
-  res = xTaskCreate(taskOnReadInterrupt, "on read interrupt",
-                    4096, this,
-                    2, &on_read_int_task_handle);
-
-  attachInterruptArg(digitalPinToInterrupt(config::kReaderPinIrq), 
-                     intRead, 
-                     on_read_int_task_handle, 
-                     FALLING);
-
+  if (!m_interrupt_task &&
+      xTaskCreate(taskOnReadInterrupt, "on read interrupt", 4096, this,
+                  2, &m_interrupt_task) != pdPASS) {
+    // The trigger task is blocked on m_mutex, so it owns no resources.
+    vTaskDelete(m_trigger_task);
+    m_trigger_task = nullptr;
+    xSemaphoreGive(m_mutex);
+    return ErrCode::kRTOS;
+  }
+  m_active = true;
+  m_mfrc522.PCD_WriteRegister(MFRC522::ComIrqReg, 0x7F);
+  attachInterruptArg(digitalPinToInterrupt(m_pin_cfg.pin_irq),
+                     intRead, m_interrupt_task, FALLING);
+  m_mfrc522.PCD_WriteRegister(MFRC522::ComIEnReg, 0xA0);
+  xSemaphoreGive(m_mutex);
   return ErrCode::kOk;
+}
+
+void Reader::Stop()
+{
+  if (!m_mutex) return;
+  xSemaphoreTake(m_mutex, portMAX_DELAY);
+  if (m_active) {
+    m_active = false;
+    detachInterrupt(digitalPinToInterrupt(m_pin_cfg.pin_irq));
+    m_mfrc522.PCD_WriteRegister(MFRC522::ComIEnReg, 0x00);
+    m_mfrc522.PCD_WriteRegister(MFRC522::CommandReg, MFRC522::PCD_Idle);
+  }
+  xSemaphoreGive(m_mutex);
 }
 
 static void intRead(void* param)
 {
   TaskHandle_t on_read_handle = static_cast<TaskHandle_t>(param);
-  BaseType_t higher_priority_task_woken;
+  BaseType_t higher_priority_task_woken = pdFALSE;
   vTaskNotifyGiveFromISR(on_read_handle, &higher_priority_task_woken);
   portYIELD_FROM_ISR(higher_priority_task_woken);
 }
@@ -100,19 +111,27 @@ void taskOnReadInterrupt(void* param)
 
   for (;;) {
     if (ulTaskNotifyTake(pdTRUE, portMAX_DELAY)) {
+      xSemaphoreTake(reader->m_mutex, portMAX_DELAY);
+      if (!reader->m_active) {
+        xSemaphoreGive(reader->m_mutex);
+        continue;
+      }
       // Disable interrupt for time of processing
       reader->m_mfrc522.PCD_WriteRegister(MFRC522::ComIEnReg, 0x80);
 
       bool selected = reader->m_mfrc522.PICC_ReadCardSerial();
-      if (selected) {
-        std::memcpy(&event.uid, &reader->m_mfrc522.uid.uidByte, config::kUidSize_byte);
+      const auto size = reader->m_mfrc522.uid.size;
+      if (selected && size > 0 && size <= sizeof(event.uid)) {
+        event = {};
+        std::memcpy(event.uid, reader->m_mfrc522.uid.uidByte, size);
 
         res = xQueueSend(reader->m_read_queue, 
                    static_cast<void*>(&event),
                    static_cast<TickType_t>(0)); 
         if (res != pdPASS)
-          ESP_LOGE(kTag, "Failed to send msg to read queue");
-        xTaskNotifyGive(reader->m_read_register_task);
+          ESP_LOGE(kTag, "Punch queue full; new RFID punch dropped");
+        else
+          ESP_LOGI(kTag, "RFID punch queued");
 
         reader->m_mfrc522.PICC_HaltA();
       }
@@ -121,7 +140,8 @@ void taskOnReadInterrupt(void* param)
       reader->m_mfrc522.PCD_WriteRegister(reader->m_mfrc522.ComIrqReg, 0x7F); 
 
       // Rearming interrupts
-      reader->m_mfrc522.PCD_WriteRegister(reader->m_mfrc522.ComIEnReg, 0xA0); 
+      reader->m_mfrc522.PCD_WriteRegister(reader->m_mfrc522.ComIEnReg, 0xA0);
+      xSemaphoreGive(reader->m_mutex);
     }
   }
 }
@@ -134,11 +154,13 @@ void taskTriggerReader(void* param)
   TickType_t last_wake = xTaskGetTickCount();
 
   for (;;) {
-    ESP_LOGI(kTag, "Triggering reader");
-
-    reader->m_mfrc522.PCD_WriteRegister(reader->m_mfrc522.FIFODataReg, reader->m_mfrc522.PICC_CMD_REQA);
-    reader->m_mfrc522.PCD_WriteRegister(reader->m_mfrc522.CommandReg, reader->m_mfrc522.PCD_Transceive);
-    reader->m_mfrc522.PCD_WriteRegister(reader->m_mfrc522.BitFramingReg, 0x87);
+    xSemaphoreTake(reader->m_mutex, portMAX_DELAY);
+    if (reader->m_active) {
+      reader->m_mfrc522.PCD_WriteRegister(MFRC522::FIFODataReg, MFRC522::PICC_CMD_REQA);
+      reader->m_mfrc522.PCD_WriteRegister(MFRC522::CommandReg, MFRC522::PCD_Transceive);
+      reader->m_mfrc522.PCD_WriteRegister(MFRC522::BitFramingReg, 0x87);
+    }
+    xSemaphoreGive(reader->m_mutex);
 
     vTaskDelayUntil(&last_wake, interval);
   }
